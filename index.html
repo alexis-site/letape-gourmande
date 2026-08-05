@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'étape gourmande | Restaurant Saint-Jean-Pied-de-Port</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #b84a39; /* Basque Red / Terracotta */
+            --primary-dark: #93382b;
+            --secondary: #2c4a3e; /* Forest Green */
+            --accent: #d4a373; /* Warm Ochre */
+            --bg-color: #fdfbf7; /* Warm Cream */
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #666666;
+            --border-color: #e6e0d5;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-main);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-reserve {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(184, 74, 57, 0.2);
+        }
+
+        .btn-reserve:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 95vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 70px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .badge-rating span.stars {
+            color: #f39c12;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header span {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--secondary);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .about-img-badge h3 {
+            font-size: 2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+
+        .feature-item svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: #f7f3eb;
+            max-width: 100%;
+            padding: 6rem 0;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-muted);
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .menu-card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card-header h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .popular-tag {
+            background-color: #fef3c7;
+            color: #d97706;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: var(--bg-color);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .reviewer-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .stars-row {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .review-card p.review-text {
+            color: var(--text-main);
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Info & Contact Section */
+        .contact-section {
+            background: #2c4a3e;
+            color: white;
+            max-width: 100%;
+            padding: 6rem 0;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .contact-info p {
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .info-item div h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item div p {
+            opacity: 0.8;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-form-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f332a;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-color);
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--primary)"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+                L'étape <span>gourmande</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn-reserve">Réserver</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobileMenu">
+                ☰
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <span class="stars">★★★★★</span> 4.8 / 5 (120 avis) · 10–20 €
+            </div>
+            <h1>L'étape gourmande</h1>
+            <p>Une cuisine simple, excellente et de qualité au cœur de Saint-Jean-Pied-de-Port. Produits frais et accueil chaleureux garantis.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-primary">Découvrir le Menu</a>
+                <a href="#contact" class="btn-secondary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos">
+        <div class="section-header">
+            <span>Tradition & Convivialité</span>
+            <h2>Notre Maison</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Restaurant L'étape gourmande" class="about-img-main">
+                <div class="about-img-badge">
+                    <h3>12</h3>
+                    <p>Rue d'Uhart</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <h3>Une halte incontournable au Pays Basque</h3>
+                <p>Tenu par un jeune couple passionné, <strong>L'étape gourmande</strong> vous accueille dans une ambiance calme, souriante et chaleureuse. Notre philosophie : mettre à l'honneur les produits frais du terroir à travers une cuisine généreuse et authentique.</p>
+                <p>Que vous soyez pèlerin sur le chemin de Saint-Jacques, randonneur ou amateur de bonne cuisine, notre équipe vous propose une pause gourmande inoubliable avec un service aux petits soins.</p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Repas sur place
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Vente à emporter
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Produits frais & locaux
+                    </div>
+                    <div class="feature-item">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Accueil chaleureux
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <div class="menu-section" id="menu">
+        <div class="menu-container">
+            <div class="section-header">
+                <span>Le Goût de l'Authentique</span>
+                <h2>Menu & Plats Populaires</h2>
+            </div>
+
+            <div class="menu-categories">
+                <button class="menu-tab active" data-filter="all">Tous les plats</button>
+                <button class="menu-tab" data-filter="entrees">Entrées & Spécialités</button>
+                <button class="menu-tab" data-filter="plats">Plats principaux</button>
+                <button class="menu-tab" data-filter="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-card" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" alt="Omelette Aux Cèpes" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <span class="popular-tag">Populaire · Signalé par 77 pers.</span>
+                        <div class="menu-card-header">
+                            <h3>Omelette Aux Cèpes</h3>
+                            <span class="menu-price">12,50 €</span>
+                        </div>
+                        <p>Œufs frais de la région battus à la perfection, généreusement garnis de cèpes frais poêlés à l'ail et au persil.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Frites Salade & Axoa" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <span class="popular-tag">Incontournable</span>
+                        <div class="menu-card-header">
+                            <h3>Assiette Frites Salade & Axoa</h3>
+                            <span class="menu-price">14,00 €</span>
+                        </div>
+                        <p>Frites maison croustillantes, salade fraîche du marché et émincé de veau traditionnel basque aux piments doux.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Pipérade Basque" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>Pipérade Basque Traditionnelle</h3>
+                            <span class="menu-price">9,50 €</span>
+                        </div>
+                        <p>Mélange savoureux de poivrons doux, tomates fraîches et oignons mijotés à l'huile d'olive, agrémenté de jambon de Bayonne.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Truite du Pays" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>Truite des Rivières Basques</h3>
+                            <span class="menu-price">15,00 €</span>
+                        </div>
+                        <p>Truite fraîche locale grillée au beurre blanc, accompagnée de pommes de terre vapeur et persillade.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Gâteau Basque" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <span class="popular-tag">Fait Maison</span>
+                        <div class="menu-card-header">
+                            <h3>Gâteau Basque à la Crème</h3>
+                            <span class="menu-price">6,00 €</span>
+                        </div>
+                        <p>Le véritable gâteau basque artisanal parfumé au rhum et à la vanille, avec sa texture sablée irrésistible.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Fromage de Brebis" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>Fromage de Brebis & Confiture de Cerises</h3>
+                            <span class="menu-price">6,50 €</span>
+                        </div>
+                        <p>Ossau-Iraty artisanal accompagné de sa traditionnelle confiture de cerises noires d'Itxassou.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="avis">
+        <div class="section-header">
+            <span>Témoignages</span>
+            <div>
+                <h2>Ce que disent nos clients</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Note moyenne de 4.8 / 5 basée sur 120 avis Google</p>
+            </div>
+        </div>
+        <div class="reviews-grid">
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar" style="background: #2c4a3e;">B</div>
+                        <div class="reviewer-info">
+                            <h4>Bernardo on the road</h4>
+                            <p>Local Guide · 100 avis</p>
+                        </div>
+                    </div>
+                    <div class="stars-row">★★★★★</div>
+                    <p class="review-text">"Une cuisine simple, excellente et de qualité. Un service calme, souriant et connaissant sa clientèle. 2 entrées, 2 plats, 1 dessert, 2 cafés, 1 verre de cidre et 1 de vin, eau gazeuse..."</p>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.5rem;">Visité en octobre 2025</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar" style="background: #b84a39;">F</div>
+                        <div class="reviewer-info">
+                            <h4>Françoise Carre</h4>
+                            <p>3 avis</p>
+                        </div>
+                    </div>
+                    <div class="stars-row">★★★★★</div>
+                    <p class="review-text">"Avec mes sœurs nous nous sommes arrêtées à l’étape Gourmande. Je recommande vivement à s’y arrêter. Accueil très sympathique, service super et cuisine fraîcheur extra. Merci à ce jeune couple."</p>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.5rem;">Visité en juin</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="avatar" style="background: #d4a373;">Y</div>
+                        <div class="reviewer-info">
+                            <h4>Youbaljarjur</h4>
+                            <p>Local Guide · 60 avis</p>
+                        </div>
+                    </div>
+                    <div class="stars-row">★★★★★</div>
+                    <p class="review-text">"On a passé un excellent moment, on a été extrêmement bien accueillis. La cuisine était top et servie rapidement. Les plats sont simples mais vraiment goûteux."</p>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.5rem;">Visité en juillet 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Horaires -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Venez nous rendre visite</h2>
+                <p>Que ce soit pour un déjeuner en terrasse, un dîner chaleureux ou une pause sur votre chemin, notre équipe vous accueille avec grand plaisir.</p>
+
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <div>
+                        <h4>Adresse</h4>
+                        <p>12 Rue d'Uhart, 64220 Saint-Jean-Pied-de-Port</p>
+                        <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 2px;">Coordonnées GPS : 5Q66+HV Saint-Jean-Pied-de-Port</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <div>
+                        <h4>Horaires d'ouverture</h4>
+                        <p>Du mardi au dimanche : 07:30 – 21:30</p>
+                        <p>Lundi : Fermé</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <div>
+                        <h4>Réservations & Téléphone</h4>
+                        <p>Réservation conseillée pour les groupes</p>
+                        <p style="font-size: 0.85rem; opacity: 0.7;">Repas sur place & Vente à emporter</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <h3>Réserver une table</h3>
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" class="form-control" placeholder="Jean Dupont" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" class="form-control" placeholder="jean.dupont@exemple.fr" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date de réservation</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Nombre de personnes</label>
+                        <select id="guests" class="form-control">
+                            <option value="1">1 personne</option>
+                            <option value="2" selected>2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                            <option value="5">5+ personnes</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Confirmer la réservation</button>
+                    <p id="formMessage" style="margin-top: 1rem; text-align: center; font-size: 0.9rem; color: #a3e635; display: none;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 L'étape gourmande — 12 Rue d'Uhart, 64220 Saint-Jean-Pied-de-Port. Tous droits réservés.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Menu Filtering
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                menuTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const filter = tab.getAttribute('data-filter');
+
+                menuCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Reservation Form Handling
+        const reservationForm = document.getElementById('reservationForm');
+        const formMessage = document.getElementById('formMessage');
+
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            formMessage.style.display = 'block';
+            formMessage.textContent = `Merci ${name} ! Votre demande de réservation a bien été enregistrée. Nous vous confirmerons rapidement par e-mail.`;
+            reservationForm.reset();
+        });
+    </script>
+</body>
+</html>
